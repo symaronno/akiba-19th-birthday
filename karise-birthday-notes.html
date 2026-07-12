@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 19th Birthday, Akiba 🐻</title>
+<link rel="stylesheet" href="bootstrap.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@600&display=swap');
+  :root {
+    --purple-deep: #4B2C6E;
+    --purple-mid: #7B4FA6;
+    --purple-soft: #C4A8E0;
+    --purple-blush: #F0E6FF;
+    --cream: #FDF8FF;
+    --text-dark: #2A1A3E;
+    --text-mid: #5A3E7A;
+  }
+  body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--text-dark); overflow-x: hidden; }
+  .butterfly-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .butterfly { position: absolute; opacity: 0.12; animation: floatUp linear infinite; }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.12; }
+    90%  { opacity: 0.12; }
+    100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+  }
+  .hero { position: relative; z-index: 1; background: linear-gradient(160deg, #e8d5ff 0%, var(--cream) 100%); padding: 64px 16px 48px; text-align: center; border-bottom: 1px solid var(--purple-soft); }
+  .jar-icon { font-size: 5rem; display: block; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .hero h1 { font-family: 'Dancing Script', cursive; font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--purple-deep); line-height: 1.2; }
+  .hero .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple-mid); font-weight: 500; }
+  .hero .intro { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--text-mid); line-height: 1.75; max-width: 460px; margin: 0 auto; }
+  .progress-wrap { position: sticky; top: 0; z-index: 20; background: var(--cream); border-bottom: 1px solid var(--purple-blush); padding: 10px 20px; }
+  .progress { height: 6px; background: var(--purple-blush); border-radius: 10px; overflow: hidden; }
+  .progress-bar { background: linear-gradient(90deg, var(--purple-mid), var(--purple-soft)); transition: width 0.4s ease; }
+  .progress-label { font-size: 0.75rem; color: var(--text-mid); }
+  .nav-tabs-wrap { position: sticky; top: 47px; z-index: 19; background: var(--cream); border-bottom: 2px solid var(--purple-blush); overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs-wrap::-webkit-scrollbar { display: none; }
+  .nav-tabs { flex-wrap: nowrap; width: max-content; border-bottom: none; padding: 8px 12px 0; gap: 6px; }
+  .nav-tabs .nav-link { border-radius: 20px 20px 0 0 !important; border: 1.5px solid var(--purple-soft) !important; border-bottom: none !important; color: var(--text-mid); font-size: 0.82rem; font-weight: 500; padding: 6px 16px; white-space: nowrap; background: transparent; transition: all 0.2s; }
+  .nav-tabs .nav-link:hover { background: var(--purple-blush); color: var(--purple-deep); }
+  .nav-tabs .nav-link.active { background: var(--purple-mid) !important; color: white !important; border-color: var(--purple-mid) !important; }
+  .cat-header { text-align: center; padding: 32px 16px 20px; }
+  .cat-header .cat-emoji { font-size: 2.5rem; }
+  .cat-header h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--purple-deep); }
+  .cat-header p { color: var(--text-mid); font-size: 0.88rem; }
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 0 16px 60px; max-width: 960px; margin: 0 auto; }
+  .note-card { background: white; border-radius: 16px; padding: 18px 16px; border: 1.5px solid var(--purple-blush); box-shadow: 0 2px 10px rgba(75,44,110,0.06); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; position: relative; overflow: hidden; }
+  .note-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: linear-gradient(180deg, var(--purple-mid), var(--purple-soft)); border-radius: 4px 0 0 4px; }
+  .note-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(75,44,110,0.13); border-color: var(--purple-soft); }
+  .note-card.opened { background: var(--purple-blush); border-color: var(--purple-mid); }
+  .note-num { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--purple-soft); line-height: 1; margin-bottom: 6px; }
+  .note-text { font-family: 'Playfair Display', serif; font-size: 0.88rem; color: var(--text-dark); line-height: 1.65; }
+  .note-badge { display: inline-block; margin-top: 10px; padding: 2px 10px; border-radius: 10px; background: var(--purple-blush); color: var(--purple-mid); font-size: 0.7rem; font-weight: 500; }
+  .note-card.opened .note-badge { background: white; }
+  .modal-content { border-radius: 24px; border: none; box-shadow: 0 20px 60px rgba(43,26,62,0.25); }
+  .modal-header { border-bottom: none; padding: 24px 24px 0; }
+  .modal-body { padding: 12px 24px 24px; }
+  .modal-num { font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--purple-soft); line-height: 1; }
+  .modal-cat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-mid); font-weight: 500; margin-bottom: 12px; }
+  .modal-note-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.78; color: var(--text-dark); }
+  .modal-footer-sig { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--purple-blush); font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--purple-mid); text-align: center; }
+  #celebrationModal .modal-content { background: linear-gradient(135deg, var(--purple-deep), var(--purple-mid)); color: white; text-align: center; }
+  #celebrationModal .modal-body { padding: 40px 32px; }
+  #celebrationModal h2 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: white; }
+  #celebrationModal p { font-family: 'Playfair Display', serif; font-style: italic; color: var(--purple-soft); font-size: 1rem; line-height: 1.7; }
+  #celebrationModal .btn-celebrate { background: white; color: var(--purple-deep); border: none; border-radius: 24px; padding: 10px 32px; font-weight: 600; cursor: pointer; }
+  @media (max-width: 480px) {
+    .notes-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .note-text { font-size: 0.8rem; }
+    .note-card { padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="butterfly-bg" id="butterflyBg"></div>
+
+<div class="hero">
+  <span class="jar-icon">🫙</span>
+  <p class="eyebrow mt-3 mb-1">A Gift From Koko</p>
+  <h1>A Jar of Notes<br>for Akiba 🐻💜</h1>
+  <p class="eyebrow mt-2 mb-3">19 notes · 6 categories · 114 reasons</p>
+  <p class="intro">Each note was written thinking only of you — your quirks, your dreams, your heart. Open them one by one, or all at once. Happy 19th, Akiba. 🦋</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="d-flex justify-content-between progress-label mb-1">
+    <span>Notes opened</span>
+    <span id="progressText">0 / 114</span>
+  </div>
+  <div class="progress">
+    <div class="progress-bar" id="progressFill" role="progressbar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+  </div>
+</div>
+
+<div class="nav-tabs-wrap">
+  <ul class="nav nav-tabs" id="categoryTabs"></ul>
+</div>
+
+<div class="tab-content" id="categoryContent"></div>
+
+<div class="modal fade" id="noteModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-num" id="modalNum"></div>
+          <div class="modal-cat-label" id="modalCat"></div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-note-text" id="modalText"></div>
+        <div class="modal-footer-sig">— from Koko, with love 🐼💜</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="celebrationModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div style="font-size:3.5rem" class="mb-3">🎉🐻💜🦋</div>
+        <h2 class="mb-3">You opened all 114 notes!</h2>
+        <p class="mb-4">Just like how you remember everything, I hope you keep these close. Every single word was written thinking of you. Happy 19th, Akiba. You are so loved. 💜</p>
+        <button class="btn-celebrate" data-bs-dismiss="modal">Thank you, Koko 🐻💜</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="bootstrap.bundle.min.js"></script>
+<script>
+const categories = [
+  { id:'love', emoji:'💜', name:'Things I Love About You', desc:'19 things that make you, you', notes:["You remember everything — every detail, every moment. It makes me want to be more present because I know nothing slips past you.","Your patience has phases and honestly the fact that I know all four of them already means I'm paying attention. 😄","You're a yapper when I sit across you and an eater when I sit beside you. Both versions are my favorite.","You're sensitive and quick to emotions but you cool down and come back. That emotional honesty is rare.","You speak your mind even when it's hard. That takes courage most people don't have.","You love things that remind you of people. It means you carry everyone you love with you always.","You want to make the choice — and you should. You always think things through.","You forgive easily. That kind of grace is something I genuinely admire about you.","You're madiskarte and creative and you don't even realize how impressive that is.","You're passionate for music more than anything — and watching you light up about it is something I never get tired of.","You're a people-pleaser who's learning to set boundaries. That growth is beautiful to witness.","You like DIY things and making gifts that remind you of the person. Which means everything you make comes from the heart.","You're goofy and childish and I love that you don't hide that side of yourself.","You're hardworking even when it's brutal — Architecture plates at 2am and you still push through.","You turn to God and music in times of uncertainty. That foundation makes you stronger than you know.","You want someone with their own world and you have your own too. That's the healthiest way to love someone.","You prefer steady affection over intense passion. You know what lasts.","You always prefer action over words. Which means everything you do means something real.","You want to grow old together and be soulmates and best friends. That's not just a dream — that's a standard worth keeping. 💜"] },
+  { id:'arch', emoji:'📐', name:'Notes for the Architect', desc:'19 reminders for when plates are brutal', notes:["You only overthink before and after — not during the process. Once you start, trust yourself. You always figure it out.","The struggle is real and valid. Architecture is genuinely one of the hardest courses and you chose it anyway. That says everything.","You asked a senior for help and that's not weakness — that's wisdom. The best architects know when to ask.","Irregular shapes and impossible constraints are exactly what separates good architects from great ones. You're being trained for greatness.","You can always do it. I've seen you push through enough times to know this is true.","Eat first before the plates. Your brain needs fuel. The food reward can wait, your focus can't.","You finish things before moving on. That discipline will take you further than talent alone.","Put away the clock and turn off your devices when you need to lock in. Your flow state is real — protect it.","You make systems and follow them. That's not just a study habit, that's how architects build the world.","You're not just learning to draw buildings — you're learning to think in space, in structure, in possibility.","Every plate you submit, even the imperfect ones, is proof that you showed up. That matters more than a perfect score.","You want to become an architect and I have zero doubt you will. Zero.","The version of you that cries over a plate at 2am and still submits it? That's the version that makes it.","You're a first year. The best architects have horror stories from first year. You're right on track.","Your creativity doesn't just live in your plates — it lives in how you see the world. That's the real foundation.","Mapuan said no rectangles so you figured out a fan shape. That's not a problem, that's design thinking.","One plate at a time. You don't have to finish everything today. Just the next thing.","When it feels impossible — remember every plate you thought you couldn't finish that you did anyway.","Future Arch Akiba is going to look back at these brutal first year nights and know exactly where she was built. 💜"] },
+  { id:'notice', emoji:'👁️', name:'Things I Notice About You', desc:'19 details only someone paying attention would know', notes:["Your favorite color is purple and most of the stuff you use is purple. Which means this whole gift was basically made for you. 💜","You like butterfly designs. So every time I see one I think of you now.","You love 80s and 90s slow rock and love songs — The Carpenters especially. Your music taste has soul.","You prefer male-oriented scents like Cool Water. Unexpected and distinctly you.","You want your spot to have aircon or be at a park — basta di mainit. Valid. 😄","You're an ambivert — social enough to be warm with everyone but you need your alone time to recharge.","You're a night person. Which explains everything about our conversations. 🌙","You eat hot food the moment you see steam. No waiting. Immediate consumption. 😄","Your fave at Jabee is the pepper cream chicken fillet or burger steak. Filed and remembered.","Blue Sky by Hale is your father's anthem. That detail is something I keep close.","You love nature and space — cool and surreal things that remind you there's a bigger world.","You like to rewatch old shows you loved. Comfort in the familiar. That's a warm quality.","You're more used to dogs than cats though both are cute. Noted for future reference. 😄","You don't overlook anything — which is why you never feel confident or anxious by surprise. You prepare.","You want to make up as soon as possible when someone is mad at you. No lingering conflict. Clean slate.","You love photos — taking them, being in them, sharing them. Every moment deserves to be kept.","Basta may sandalan makakatulog ka. You're a person who just needs support to rest. 💜","Your safe place in the museum is the couch spot. You found comfort in an unexpected corner. Very you.","You like video reactions and inside jokes. The small things bring you the most joy. That's a beautiful way to live. 💜"] },
+  { id:'future', emoji:'🌙', name:'For Our Future', desc:'19 things I look forward to with you', notes:["Spontaneous drives at midnight because we're both night owls and the road feels like ours when everyone else is asleep.","Beach sunsets where we share a dessert and don't say anything because the view says everything.","Matching outfits on a random day just because we can and it's chaotic and fun and very us.","A candlelight dinner that turns into a Netflix night because we got distracted and that's the best kind of plan.","Long drives with the windows down and a shared playlist that we've been building since before we could go on dates.","A rainy day indoors with blankets and midnight snacks and no reason to go anywhere.","Forehead kisses and long hugs because those are your weakness and honestly they're mine too now.","Handwritten letters that say the things we're too shy to say out loud.","Vision boarding our future together because planning it is half the fun.","A cozy cabin getaway someday — nature, quiet, just us.","Dancing in the rain at least once because it sounds chaotic and you'd probably love it.","Watching the sunset from a new destination each month because you deserve new perspectives always.","Matching rings someday — slow and when the time is right.","Hosting family dinners because you want to live close to your favorite people and I want to be in that circle.","Couple's business venture because his and hers offices exist for a reason. 😄","Growing old together in the same hometown because that's the quietest most beautiful kind of forever.","Writing our own vows because nothing pre-written could ever capture what this actually is.","A shared photo album of every adventure big and small because you love photos and I love that you do.","Building a life one ordinary day at a time — because the ordinary days are actually the ones that matter most. 💜"] },
+  { id:'harddays', emoji:'🌱', name:'When You Need This', desc:'19 notes for your hard days', notes:["You are not fine when you're quiet and cold — and that's okay. You don't have to be fine all the time.","Your heart notices a shift before your mind catches up. Trust that. Your instincts are usually right.","You have little patience and that's valid. You just want things done and done right. Nothing wrong with that.","You don't want any regrets. So keep choosing boldly. Keep showing up fully. No holding back.","No vocal pressure here — and you've been under enough pressure already. This note has none. Just breathe.","You're healing from things you haven't fully named yet. That's okay. Healing doesn't need a deadline.","When you're scared of walking over potholes — I'll walk beside you. Literally and figuratively. 😄","You're maalaga to everyone around you. Don't forget to be maalaga to yourself too.","Your core values are happiness, curiosity, honesty, and adventure. You're already living them.","Being indecisive isn't a flaw — it means you take choices seriously. That's actually a strength.","You're a people-pleaser learning that you matter too. That lesson is one of the most important ones.","Mabilis magtampo pero mabilis mawala rin. That's not weakness. That's emotional intelligence.","On the days you feel like more cuter than beautiful — know that cute and beautiful are both true and neither captures you fully.","You want someone with a developed frontal lobe and a developed body. You deserve someone who's growing. So keep growing too.","When uncertainty hits — you turn to the Lord and to music. Those are good anchors. Hold them tight.","You're childish in the best way. Don't let the world make you grow up too fast.","Your last moment plan is a spontaneous road trip to Nuvali, gyudon, potcor, Gong Cha, and a sunset. That plan is perfect.","You want love that grows slowly. So does a garden. And gardens become the most beautiful things. 💜","You are enough. Exactly as you are. On the plate nights, on the quiet days, on the tampo moments. Always enough. 💜"] },
+  { id:'us', emoji:'🐻🐼', name:'Bao Bear & Koko', desc:'19 things about us', notes:["You sent a GDrive link on July 21 and had no idea what that one message was going to start. 💜 — Koko","We have a safe word — Reema. Which means even in conflict, we planned for repair. That's beautiful.","We're both night owls who forget to sleep because talking feels more important than rest.","You owe me a TikTok and I owe you one. The debt stands. 😄","We play MLBB together and somehow that became one of my favorite things.","You're Bao Bear and I'm Koko. And Pandas and Bears just make sense together.","You don't care about hints — you need me to say it and do it. Message received. No more hints. 😄","Reema is our safe word. But honestly just telling me what's wrong is always enough.","We have a shared playlist — Bao Bear's playlist. Every song on it means something now.","You only communicate in emojis and I'm in memes. We make it work somehow.","We be walkers right now but spontaneous drives are the dream. Soon. 💜","Falling asleep on call is already our thing. That's intimacy nobody talks about.","You remember everything and I've been taking notes. Between the two of us, nothing gets lost.","Brigiford is ours — lowkey, quiet, known by few but real to us. And honestly? The best things don't need an audience to matter. 💜","You said it's getting serious when you told your family. That word meant everything.","We figured out how to be lowkey without being invisible. That balance is ours.","You like wearing each other's hoodies with our perfume scents. That's already decided then. 😄","We're yappers. Constant conversation. Both of us. Which means we'll never run out of things to say.","Whatever this becomes — it started right. With respect, with honesty, with munchkins, and with the right intentions. That foundation is ours. 💜🐻 — Koko"] }
+];
+
+let openedNotes = new Set();
+let noteModal, celebModal;
+
+function init() {
+  createButterflies();
+  buildTabs();
+  noteModal = new bootstrap.Modal(document.getElementById('noteModal'));
+  celebModal = new bootstrap.Modal(document.getElementById('celebrationModal'));
+}
+
+function createButterflies() {
+  const bg = document.getElementById('butterflyBg');
+  const emojis = ['🦋','🌸','✨','💜','🌙'];
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('div');
+    b.className = 'butterfly';
+    b.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    b.style.left = Math.random() * 100 + '%';
+    b.style.fontSize = (0.8 + Math.random() * 1.1) + 'rem';
+    b.style.animationDuration = (9 + Math.random() * 12) + 's';
+    b.style.animationDelay = (Math.random() * 10) + 's';
+    bg.appendChild(b);
+  }
+}
+
+function buildTabs() {
+  const tabs = document.getElementById('categoryTabs');
+  const content = document.getElementById('categoryContent');
+  categories.forEach((cat, i) => {
+    const li = document.createElement('li');
+    li.className = 'nav-item';
+    li.innerHTML = '<button class="nav-link' + (i===0?' active':'') + '" data-bs-toggle="tab" data-bs-target="#cat-' + cat.id + '" type="button">' + cat.emoji + ' ' + cat.name + '</button>';
+    tabs.appendChild(li);
+    const pane = document.createElement('div');
+    pane.className = 'tab-pane fade' + (i===0?' show active':'');
+    pane.id = 'cat-' + cat.id;
+    pane.innerHTML = '<div class="cat-header"><div class="cat-emoji">' + cat.emoji + '</div><h2 class="mt-1">' + cat.name + '</h2><p>' + cat.desc + '</p></div><div class="notes-grid" id="grid-' + cat.id + '"></div>';
+    content.appendChild(pane);
+    const grid = pane.querySelector('#grid-' + cat.id);
+    cat.notes.forEach((note, j) => {
+      const noteId = i + '-' + j;
+      const card = document.createElement('div');
+      card.className = 'note-card';
+      card.innerHTML = '<div class="note-num">' + String(j+1).padStart(2,'0') + '</div><div class="note-text">💜 Tap to open this note...</div><span class="note-badge">' + cat.name + '</span>';
+      card.onclick = () => openNote(i, j, note, card, noteId, cat);
+      grid.appendChild(card);
+    });
+  });
+}
+
+function openNote(catIdx, noteIdx, text, card, noteId, cat) {
+  document.getElementById('modalNum').textContent = String(noteIdx+1).padStart(2,'0');
+  document.getElementById('modalCat').textContent = cat.emoji + ' ' + cat.name;
+  document.getElementById('modalText').textContent = text;
+  noteModal.show();
+  if (!openedNotes.has(noteId)) {
+    openedNotes.add(noteId);
+    card.classList.add('opened');
+    card.querySelector('.note-text').textContent = text;
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const total = categories.reduce((s, c) => s + c.notes.length, 0);
+  const opened = openedNotes.size;
+  const pct = (opened / total) * 100;
+  document.getElementById('progressText').textContent = opened + ' / ' + total;
+  document.getElementById('progressFill').style.width = pct + '%';
+  if (opened === total) {
+    setTimeout(() => { noteModal.hide(); setTimeout(() => celebModal.show(), 400); }, 500);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
